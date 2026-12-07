@@ -4,8 +4,8 @@ import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Supabase.initialize(
-        url: https://rxzciuhnfkrdidionlqe.supabase.co/storage/v1/object/sign/books/Oleum.pdf?token=eyJraWQiOiJlMjU5YTQzNS0xZGY4LTQ1MTYtOGM2Yy1kZTYwOTg3MGU2ZGMiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJib29rcy9PbGV1bS5wZGYiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk2NjI4ODQwLCJleHAiOjE4MjgxNjQ4NDB9.Vk-iB-EoWEU7e_LwR5nriVFp79dRVtG0latHFqHewOnP1GoX0lNNCfc0ZcO5Tl2cfSN2xyfF6OcJ3qz1bjVgdQ
+  await 
+        url: 'https://supabase.co',
     anonKey: 'sb_publishable_f-cqBclgTdj6mF3fydkV8A_6YuZ8GyX',
   );
   runApp(const MaterialApp(
