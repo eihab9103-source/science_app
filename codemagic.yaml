@@ -1,1 +1,14 @@
+workflows:
+  android-workflow:
+    name: Build Science App APK
+    max_build_duration: 30
+    scripts:
+      - name: Create Android structure
+        script: flutter create .
+      - name: Get Flutter packages
+        script: flutter pub get
+      - name: Build Android APK
+        script: flutter build apk --debug
+    artifacts:
+      - build/**/outputs/**/*.apk
 
