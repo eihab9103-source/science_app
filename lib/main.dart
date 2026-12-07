@@ -4,8 +4,8 @@ import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await 
-        url: 'https://rxzciuhnfkrdidionlqe.supabase.co/storage/v1/object/sign/books/Oleum.pdf?token=eyJraWQiOiJlMjU5YTQzNS0xZGY4LTQ1MTYtOGM2Yy1kZTYwOTg3MGU2ZGMiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJib29rcy9PbGV1bS5wZGYiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk2NjMxMDU5LCJleHAiOjE3OTkyMjMwNTl9.CSmn6SRxcwRli1Ydt9gNhKrpHK_K_eVmwuOcjN-4w0DjeFOyOVXzA-chZoPahPWce2uCqbmPWpX_hag8JX8sYg',
+  await Supabase.initialize(
+    url: 'https://supabase.co',
     anonKey: 'sb_publishable_f-cqBclgTdj6mF3fydkV8A_6YuZ8GyX',
   );
   runApp(const MaterialApp(
@@ -45,15 +45,17 @@ class _MainScreenState extends State<MainScreen> {
     return FutureBuilder(
       future: db.from('books').select(),
       builder: (ctx, snap) {
+        if (snap.hasError) return Center(child: Padding(padding: const EdgeInsets.all(16), child: Text('خطأ: ${snap.error}')));
         if (!snap.hasData) return const Center(child: CircularProgressIndicator());
         final books = snap.data as List;
+        if (books.isEmpty) return const Center(child: Text('لا توجد كتب مضافة حالياً'));
         return ListView.builder(
           itemCount: books.length,
           itemBuilder: (_, i) => ListTile(
             leading: const Icon(Icons.picture_as_pdf, color: Colors.red),
             title: Text(books[i]['title']),
             onTap: () => Navigator.push(context, MaterialPageRoute(
-              builder: (_) => Scaffold(appBar: AppBar(), body: SfPdfViewer.network(books[i]['pdf_url'])),
+              builder: (_) => Scaffold(appBar: AppBar(title: Text(books[i]['title'])), body: SfPdfViewer.network(books[i]['pdf_url'])),
             )),
           ),
         );
@@ -65,9 +67,10 @@ class _MainScreenState extends State<MainScreen> {
     return FutureBuilder(
       future: db.from('questions').select(),
       builder: (ctx, snap) {
+        if (snap.hasError) return Center(child: Padding(padding: const EdgeInsets.all(16), child: Text('خطأ: ${snap.error}')));
         if (!snap.hasData) return const Center(child: CircularProgressIndicator());
         final qs = snap.data as List;
-        if (qs.isEmpty) return const Center(child: Text('لا توجد أسئلة'));
+        if (qs.isEmpty) return const Center(child: Text('لا توجد أسئلة مضافة حالياً'));
         final q = qs[qIdx];
         return Padding(
           padding: const EdgeInsets.all(16),
@@ -101,4 +104,3 @@ class _MainScreenState extends State<MainScreen> {
     );
   }
 }
-
