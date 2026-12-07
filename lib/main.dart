@@ -6,7 +6,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Supabase.initialize(
         url: 'https://supabase.co',
-    anonKey: 'ضع_مفتاح_ANON_PUBLIC_هنا',
+    anonKey: 'sb_publishable_f-cqBclgTdj6mF3fydkV8A_6YuZ8GyX',
   );
   runApp(const MaterialApp(
     debugShowCheckedModeBanner: false,
