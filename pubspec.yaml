@@ -4,7 +4,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  supabase_flutter: ^2.5.0
-  syncfusion_flutter_pdfviewer: ^26.2.14
+  supabase_flutter: any
+  syncfusion_flutter_pdfviewer: any
 flutter:
   uses-material-design: true
